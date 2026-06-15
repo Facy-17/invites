@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tengo algo que decirte 💌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --rose:#f43f5e;
+  --rose-dark:#be123c;
+  --rose-light:#fda4af;
+  --plum:#1e0815;
+  --gold:#fbbf24;
+}
+
+html,body{
+  min-height:100vh;
+  font-family:'Inter',sans-serif;
+  background:var(--plum);
+  overflow-x:hidden;
+}
+
+/* PARTÍCULAS */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;pointer-events:none;animation:rise linear infinite;opacity:0}
+@keyframes rise{
+  0%  {transform:translateY(110vh) rotate(0deg);opacity:0}
+  10% {opacity:1}
+  90% {opacity:.6}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0}
+}
+
+/* LAYOUT */
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px}
+
+/* SLIDES */
+.slide{display:none;flex-direction:column;align-items:center;text-align:center;max-width:560px;width:100%;animation:appear .6s cubic-bezier(.22,.68,0,1.2) both}
+.slide.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* CARD */
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:44px 40px;width:100%;backdrop-filter:blur(18px)}
+
+/* EMOJI */
+.big-emoji{font-size:62px;line-height:1;display:block;margin-bottom:18px;animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* TIPO */
+h1{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,32px);color:#fff;margin-bottom:14px;line-height:1.2}
+h2{font-family:'Playfair Display',serif;font-size:clamp(20px,4vw,26px);color:var(--rose-light);margin-bottom:12px;line-height:1.25}
+p{font-size:16px;color:rgba(255,255,255,.76);line-height:1.75;margin-bottom:18px}
+em{color:var(--rose-light);font-style:italic}
+strong{color:#fff;font-weight:600}
+
+/* BOTONES */
+.btn{display:inline-block;padding:14px 30px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;border:none;transition:transform .18s ease,box-shadow .18s ease;font-family:'Inter',sans-serif;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;box-shadow:0 4px 20px rgba(244,63,94,.4)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 6px 28px rgba(244,63,94,.55)}
+.btn-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.18);margin-top:10px}
+.btn-ghost:hover{background:rgba(255,255,255,.15);transform:scale(1.03)}
+.btn-row{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:10px}
+
+/* BOTÓN WHATSAPP */
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c4e);color:#fff;font-size:17px;padding:18px 38px;box-shadow:0 4px 24px rgba(37,211,102,.45);display:inline-flex;align-items:center;gap:10px;margin-top:10px;text-decoration:none;border-radius:50px;font-weight:600;font-family:'Inter',sans-serif;border:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.btn-wa:hover{transform:scale(1.06);box-shadow:0 8px 32px rgba(37,211,102,.6)}
+
+/* DOTS */
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s}
+.dot.on{background:var(--rose-light);transform:scale(1.4)}
+.dot.done{background:rgba(253,164,175,.4)}
+
+/* GRID OPCIONES */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 22px}
+.choice{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85);border-radius:14px;padding:15px 10px;font-size:14px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;line-height:1.4}
+.choice:hover{background:rgba(244,63,94,.22);border-color:var(--rose);transform:scale(1.03)}
+.choice.selected{background:rgba(244,63,94,.28);border-color:var(--rose);color:#fff}
+
+/* RAZONES */
+.reasons{list-style:none;text-align:left;margin:14px 0 22px}
+.reasons li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-left:3px solid var(--rose);border-radius:12px;padding:12px 16px;margin-bottom:10px;color:rgba(255,255,255,.84);font-size:15px;animation:slideIn .4s ease both}
+.reasons li:nth-child(1){animation-delay:.05s}
+.reasons li:nth-child(2){animation-delay:.15s}
+.reasons li:nth-child(3){animation-delay:.25s}
+.reasons li:nth-child(4){animation-delay:.35s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+
+/* ZONA BROMA SÍ/NO */
+.broma-wrap{position:relative;width:100%;min-height:170px;margin-top:10px}
+#btn-no{position:absolute;padding:14px 34px;border-radius:50px;font-size:15px;font-weight:600;cursor:not-allowed;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-family:'Inter',sans-serif;user-select:none;left:calc(50% + 20px);top:70px;white-space:nowrap;z-index:2}
+#btn-si{position:absolute;left:calc(50% - 130px);top:70px;z-index:2;padding:14px 34px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;font-family:'Inter',sans-serif;box-shadow:0 4px 20px rgba(244,63,94,.4);transition:transform .18s ease,box-shadow .18s ease;white-space:nowrap}
+#btn-si:hover{transform:scale(1.07);box-shadow:0 6px 28px rgba(244,63,94,.6)}
+.escape-msg{font-size:13px;color:rgba(255,255,255,.3);font-style:italic;position:absolute;bottom:8px;left:0;right:0;text-align:center}
+
+/* SECCIÓN INTERACTIVA: SLIDER */
+.slider-wrap{margin:18px 0 24px;width:100%}
+.slider-label{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:8px;font-family:'Inter',sans-serif}
+.slider-val{font-size:28px;font-weight:700;color:#fff;margin:10px 0 6px;font-family:'Playfair Display',serif}
+.slider-desc{font-size:13px;color:var(--rose-light);font-style:italic;min-height:20px;margin-bottom:14px}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.15);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));box-shadow:0 2px 10px rgba(244,63,94,.5);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));border:none;box-shadow:0 2px 10px rgba(244,63,94,.5);cursor:pointer}
+
+/* SECCIÓN INTERACTIVA: CHECKBOX GUSTOS */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 22px}
+.tag{padding:9px 18px;border-radius:50px;font-size:14px;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);transition:all .2s;font-family:'Inter',sans-serif;user-select:none}
+.tag:hover{border-color:var(--rose);color:#fff}
+.tag.active{background:rgba(244,63,94,.28);border-color:var(--rose);color:#fff}
+
+/* CORAZONES */
+.heart-burst{position:fixed;pointer-events:none;z-index:999;font-size:28px;animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+
+/* NOTA */
+.note{font-size:12px;color:rgba(255,255,255,.28);font-style:italic;margin-top:10px}
+
+/* CARD VERDE FINAL */
+.card-green{background:rgba(37,211,102,.07);border-color:rgba(37,211,102,.22)}
+
+/* RESUMEN FINAL */
+.resumen-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 20px;margin:16px 0 22px;text-align:left}
+.resumen-box p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:6px;line-height:1.5}
+.resumen-box p:last-child{margin-bottom:0}
+.resumen-box span{color:#fff;font-weight:500}
+
+@media(max-width:480px){
+  .card{padding:30px 20px}
+  h1{font-size:22px}
+  h2{font-size:18px}
+  .choice-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="page">
+
+<!-- ===== SLIDE 1: BIENVENIDA ===== -->
+<div class="slide active" id="s1">
+  <div class="dots">
+    <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="card">
+    <span class="big-emoji">👋</span>
+    <h1>Hola, tengo algo que decirte</h1>
+    <p>Desde que te conocí no he podido dejar de pensar en cómo hablarte sin que sonara raro.<br>Así que decidí hacer algo diferente.</p>
+    <p>Dale un vistazo, solo te toma un minuto. <em>Prometo que vale la pena.</em></p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goTo(2)">Bueno, cuéntame 👀</button>
+      <button class="btn btn-ghost" onclick="goTo(2)">Está bien, sigo leyendo</button>
+    </div>
+    <p class="note">Esto lo hice solo para ti ✨</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 2: PRIMERA IMPRESIÓN ===== -->
+<div class="slide" id="s2">
+  <div class="dots">
+    <div class="dot done"></div><div class="dot on"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="card">
+    <span class="big-emoji">🤔</span>
+    <h2>Tengo curiosidad...</h2>
+    <p>Cuando nos conocimos, ¿qué fue lo primero que pensaste de mí?</p>
+    <div class="choice-grid">
+      <button class="choice" onclick="elegir('r1','que le pareciste simpático 😊',this,2)">😊 Me pareciste simpático</button>
+      <button class="choice" onclick="elegir('r1','que eras algo raro... pero interesante 🤔',this,2)">🤔 Eras algo raro</button>
+      <button class="choice" onclick="elegir('r1','que me llamaste la atención de inmediato 😏',this,2)">😏 Me llamaste la atención</button>
+      <button class="choice" onclick="elegir('r1','honestamente que casi no te noté 😅',this,2)">😅 Casi no te noté</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: LO QUE PIENSO DE TI ===== -->
+<div class="slide" id="s3">
+  <div class="dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot on"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="card">
+    <span class="big-emoji">💭</span>
+    <h2>Lo que yo pienso de ti...</h2>
+    <p>Desde que te conocí, hay cosas que no puedo dejar de notar:</p>
+    <ul class="reasons">
+      <li>✨ La forma en que hablas me sorprendió desde el primer momento</li>
+      <li>😄 Tienes algo que se me quedó grabado y no sé bien qué es</li>
+      <li>🌟 Siento que hay mucho más de ti por descubrir</li>
+      <li>💬 Me gustaría conocerte mejor, sin apuros ni pretextos raros</li>
+    </ul>
+    <button class="btn btn-primary" onclick="goTo(4)">¿Y qué quieres exactamente? →</button>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: INTERACTIVO — SLIDER CONEXIÓN ===== -->
+<div class="slide" id="s4">
+  <div class="dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="card">
+    <span class="big-emoji">⚡</span>
+    <h2>Una pregunta honesta</h2>
+    <p>Del 1 al 10... ¿cuánta curiosidad te dio cuando te llegó este link?</p>
+    <div class="slider-wrap">
+      <div class="slider-label"><span>Nada 😑</span><span>Muchísima 🔥</span></div>
+      <input type="range" id="slider-curiosidad" min="1" max="10" value="5" oninput="updateSlider(this.value)">
+      <div class="slider-val" id="slider-num">5</div>
+      <div class="slider-desc" id="slider-desc">Mmm... suficiente para seguir leyendo 😏</div>
+    </div>
+    <button class="btn btn-primary" id="btn-slider-next" onclick="guardarSlider()">Eso es lo que me imaginé 😏 →</button>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: INTERACTIVO — TAGS DE GUSTOS ===== -->
+<div class="slide" id="s5">
+  <div class="dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot on"></div><div class="dot"></div>
+  </div>
+  <div class="card">
+    <span class="big-emoji">🎯</span>
+    <h2>Cuéntame un poco más</h2>
+    <p>¿Qué tipo de plan te gustaría para esa primera salida? Elige los que quieras 👇</p>
+    <div class="tags-wrap" id="tags">
+      <span class="tag" onclick="toggleTag(this,'comer algo rico 🍕')">🍕 Comer algo rico</span>
+      <span class="tag" onclick="toggleTag(this,'tomar café y hablar ☕')">☕ Café y charlar</span>
+      <span class="tag" onclick="toggleTag(this,'hacer algo de aventura 🏄')">🏄 Aventura</span>
+      <span class="tag" onclick="toggleTag(this,'ver una peli o serie 🎬')">🎬 Peli o serie</span>
+      <span class="tag" onclick="toggleTag(this,'caminar sin destino fijo 🌅')">🌅 Caminar y ver qué pasa</span>
+      <span class="tag" onclick="toggleTag(this,'algo sorpresa, que decidas tú 🎁')">🎁 Sorpréndeme</span>
+    </div>
+    <button class="btn btn-primary" onclick="guardarTags()">Perfecto, ya sé qué planear 😊 →</button>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6: LA BROMA SÍ/NO ===== -->
+<div class="slide" id="s6">
+  <div class="dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot on"></div>
+  </div>
+  <div class="card">
+    <span class="big-emoji">🍽️</span>
+    <h2>La pregunta del millón</h2>
+    <p>Mira, me arriesgo y te lo pregunto de frente:</p>
+    <p style="font-size:21px;color:#fff;font-family:'Playfair Display',serif;margin:0 0 6px;line-height:1.5">
+      ¿Me darías la oportunidad<br>de llevarte a una cita? 🥺
+    </p>
+    <p style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:22px">(piénsalo bien antes de elegir 😇)</p>
+    <div class="broma-wrap" id="broma">
+      <button id="btn-si" onclick="dijoSi()">¡Sí, claro! 💕</button>
+      <button id="btn-no"
+        onmouseover="escapeNo(event)"
+        ontouchstart="escapeNo(event)"
+        onclick="return false">No 🙅‍♀️</button>
+      <p class="escape-msg" id="escape-hint"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE FINAL ===== -->
+<div class="slide" id="s-final">
+  <div class="dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+    <div class="dot done"></div><div class="dot done"></div>
+    <div class="dot on" style="background:#25d366"></div>
+  </div>
+  <div class="card card-green">
+    <span class="big-emoji">🥂</span>
+    <h1>Ya tenemos una cita pendiente</h1>
+    <p>Mira todo lo que ya sé de ti antes de nuestro primer café:</p>
+    <div class="resumen-box" id="resumen"></div>
+    <p style="font-size:16px;color:#fff;font-family:'Playfair Display',serif;margin-bottom:6px">
+      Solo falta decidir cuándo y dónde 😏
+    </p>
+    <a class="btn btn-wa" id="btn-wa-final" href="#" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="white"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.4-2.1C10.7 31.3 13.3 32 16 32c8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-5 1.2 1.3-4.8-.3-.5C3.1 21 2.7 18.5 2.7 16 2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.3 16 29.3zm8.7-10.9c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.5-1.2 1.5-1.4 1.8-.3.3-.5.3-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.4-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8-.1-.2-1-2.4-1.4-3.3-.4-.9-.8-.7-1-.7-.3 0-.6 0-.9 0s-.8.1-1.2.6c-.4.5-1.6 1.6-1.6 3.9s1.7 4.5 1.9 4.8c.2.3 3.3 5 8 7 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.3-.5-.4-1-.6z"/></svg>
+      Hablemos y lo coordinamos 📲
+    </a>
+    <p class="note">Un mensaje y organizamos todo 🤝</p>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+/* ============ ESTADO GLOBAL ============ */
+const state = {
+  r1: '',        // primera impresión
+  curiosidad: 5, // slider
+  gustos: []     // tags elegidos
+};
+
+/* ============ PARTÍCULAS ============ */
+(function(){
+  const c = document.getElementById('particles');
+  const sym = ['❤️','💕','✨','🌹','💖','⭐','💫','🌸'];
+  for(let i=0;i<26;i++){
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = sym[Math.floor(Math.random()*sym.length)];
+    const size = Math.random()*16+11;
+    el.style.cssText=`font-size:${size}px;left:${Math.random()*100}%;animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*8}s;`;
+    c.appendChild(el);
+  }
+})();
+
+/* ============ NAVEGACIÓN ============ */
+function goTo(id){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  const next = document.getElementById(typeof id==='number'?'s'+id:id);
+  if(!next) return;
+  next.classList.add('active');
+  next.style.animation='none';
+  requestAnimationFrame(()=>{ next.style.animation=''; });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ SLIDE 2: PRIMERA IMPRESIÓN ============ */
+function elegir(key, texto, btn, nextSlide){
+  document.querySelectorAll('#s'+nextSlide+' .choice').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state[key] = texto;
+  setTimeout(()=>goTo(nextSlide+1), 350);
+}
+
+/* ============ SLIDE 4: SLIDER ============ */
+const sliderDescs = {
+  1:  'Eso duele un poco... pero acá seguimos 😅',
+  2:  'Casi nada... pero algo te trajo aquí 🤷',
+  3:  'Un poquito... lo respeto 😌',
+  4:  'Algo de curiosidad, ya es algo 👀',
+  5:  'Mmm... suficiente para seguir leyendo 😏',
+  6:  'Bastante diría yo 😄',
+  7:  'Ya me pone nervioso eso 😅🔥',
+  8:  'Mucha curiosidad... qué bien 😍',
+  9:  'Casi al máximo... me alegra mucho eso 💕',
+  10: '¡AL MÁXIMO! Me hiciste el día 🥹🎉'
+};
+
+function updateSlider(val){
+  const n = parseInt(val);
+  document.getElementById('slider-num').textContent = n;
+  document.getElementById('slider-desc').textContent = sliderDescs[n];
+  state.curiosidad = n;
+}
+
+function guardarSlider(){
+  goTo(5);
+}
+
+/* ============ SLIDE 5: TAGS ============ */
+function toggleTag(el, texto){
+  el.classList.toggle('active');
+  if(el.classList.contains('active')){
+    if(!state.gustos.includes(texto)) state.gustos.push(texto);
+  } else {
+    state.gustos = state.gustos.filter(t=>t!==texto);
+  }
+}
+
+function guardarTags(){
+  if(state.gustos.length === 0){
+    state.gustos.push('cualquier plan contigo 😊');
+  }
+  goTo(6);
+}
+
+/* ============ SLIDE 6: BROMA NO ============ */
+const noMessages = [
+  '¡Eso no existe aquí! 😇',
+  '¡Qué traviesa! 😂',
+  'Sigue intentando... jaja',
+  'Ese botón es decorativo 🙈',
+  '¡No, no, no! 😤',
+  '¿En serio? 👀',
+  'Casi... pero no 😏',
+  'El universo dice que sí 🌌',
+];
+let escapeCount = 0;
+
+function escapeNo(e){
+  e.preventDefault();
+  const btn  = document.getElementById('btn-no');
+  const wrap = document.getElementById('broma');
+  const hint = document.getElementById('escape-hint');
+  const ww=wrap.offsetWidth, wh=wrap.offsetHeight;
+  const bw=btn.offsetWidth,  bh=btn.offsetHeight;
+  const margin=12;
+  let nx,ny,tries=0;
+  do {
+    nx = margin + Math.random()*(ww-bw-margin*2);
+    ny = margin + Math.random()*(wh-bh-margin*2);
+    tries++;
+  } while(nx<155 && ny>50 && tries<20);
+  btn.style.transition='left .12s cubic-bezier(.34,1.56,.64,1),top .12s cubic-bezier(.34,1.56,.64,1)';
+  btn.style.left=nx+'px';
+  btn.style.top=ny+'px';
+  escapeCount++;
+  hint.textContent=noMessages[Math.min(escapeCount-1,noMessages.length-1)];
+}
+
+/* ============ DIJO SÍ ============ */
+function dijoSi(){
+  spawnHearts();
+  setTimeout(()=>{
+    construirFinal();
+    goTo('s-final');
+  }, 650);
+}
+
+/* ============ CONSTRUIR PANTALLA FINAL + LINK WA ============ */
+function construirFinal(){
+  const primeraImpresion = state.r1 || 'no recuerdo bien... pero aquí estoy 😅';
+  const curiosidad = state.curiosidad;
+  const gustos = state.gustos.length > 0 ? state.gustos.join(', ') : 'cualquier plan';
+
+  // Resumen visual
+  const resumenEl = document.getElementById('resumen');
+  resumenEl.innerHTML = `
+    <p>🗨️ Primera impresión: <span>${primeraImpresion}</span></p>
+    <p>⚡ Curiosidad que me diste: <span>${curiosidad}/10</span></p>
+    <p>🎯 Para la cita me gustaría: <span>${gustos}</span></p>
+  `;
+
+  // Mensaje para WhatsApp
+  const msg =
+`Hola! 😊 Acabo de ver tu web y quiero que sepas algunas cosas jeje...
+
+Cuando te conocí pensé ${primeraImpresion}.
+
+La curiosidad que me dio cuando vi el link: ${curiosidad}/10 🔥
+
+Y para la cita me gustaría: ${gustos}.
+
+Así que... ¿cuándo nos vemos? 😏`;
+
+  const url = 'https://wa.me/50661182233?text=' + encodeURIComponent(msg);
+  document.getElementById('btn-wa-final').href = url;
+}
+
+/* ============ CORAZONES ============ */
+function spawnHearts(){
+  const btn = document.getElementById('btn-si');
+  const rect = btn.getBoundingClientRect();
+  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  const em=['❤️','💕','💖','💗','🌹','✨'];
+  for(let i=0;i<16;i++){
+    const el=document.createElement('div');
+    el.className='heart-burst';
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    const angle=Math.random()*2*Math.PI;
+    const dist=80+Math.random()*150;
+    el.style.setProperty('--dx',Math.cos(angle)*dist+'px');
+    el.style.setProperty('--dy',Math.sin(angle)*dist-70+'px');
+    el.style.left=(cx-14)+'px';
+    el.style.top=(cy-14)+'px';
+    el.style.animationDelay=(Math.random()*.2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1400);
+  }
+}
+</script>
+</body>
+</html>
